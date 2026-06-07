@@ -1,0 +1,83 @@
+syntax = "proto3";
+
+package agennext.face.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/AGenNext/Agent-Face/gen/go/agennext/face/v1;facev1";
+
+enum FaceStatus {
+  FACE_STATUS_UNSPECIFIED = 0;
+  FACE_STATUS_DRAFT = 1;
+  FACE_STATUS_ACTIVE = 2;
+  FACE_STATUS_FROZEN = 3;
+  FACE_STATUS_SUSPENDED = 4;
+  FACE_STATUS_RETIRED = 5;
+  FACE_STATUS_ARCHIVED = 6;
+}
+
+enum FaceChannelKind {
+  FACE_CHANNEL_KIND_UNSPECIFIED = 0;
+  FACE_CHANNEL_KIND_WEB = 1;
+  FACE_CHANNEL_KIND_DESKTOP = 2;
+  FACE_CHANNEL_KIND_MOBILE = 3;
+  FACE_CHANNEL_KIND_CHAT = 4;
+  FACE_CHANNEL_KIND_VOICE = 5;
+  FACE_CHANNEL_KIND_VIDEO = 6;
+  FACE_CHANNEL_KIND_API = 7;
+}
+
+message FaceProfile {
+  string id = 1;
+  string agent_id = 2;
+  string display_name = 3;
+  string persona = 4;
+  repeated string capabilities = 5;
+  repeated string constraints = 6;
+  repeated string evidence_refs = 7;
+  FaceStatus status = 8;
+  google.protobuf.Timestamp created_at = 9;
+}
+
+message FaceChannel {
+  string id = 1;
+  string face_profile_id = 2;
+  FaceChannelKind kind = 3;
+  string endpoint = 4;
+  repeated string allowed_interactions = 5;
+  repeated string constraints = 6;
+  FaceStatus status = 7;
+}
+
+message FaceSession {
+  string id = 1;
+  string face_profile_id = 2;
+  string channel_id = 3;
+  string subject = 4;
+  repeated string intents = 5;
+  repeated string evidence_refs = 6;
+  repeated string handoff_refs = 7;
+  FaceStatus status = 8;
+  google.protobuf.Timestamp started_at = 9;
+  google.protobuf.Timestamp ended_at = 10;
+}
+
+message FaceConsent {
+  string id = 1;
+  string session_id = 2;
+  string subject = 3;
+  repeated string allowed_uses = 4;
+  repeated string constraints = 5;
+  repeated string evidence_refs = 6;
+  google.protobuf.Timestamp granted_at = 7;
+  google.protobuf.Timestamp valid_until = 8;
+}
+
+message FaceEvent {
+  string id = 1;
+  string session_id = 2;
+  string event_type = 3;
+  string payload_ref = 4;
+  repeated string evidence_refs = 5;
+  google.protobuf.Timestamp observed_at = 6;
+}
